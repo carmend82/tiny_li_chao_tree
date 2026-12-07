@@ -23,3 +23,10 @@ A Li Chao tree is the standard structure for dynamic maximum-of-lines queries.  
 ## The awkward edge
 
 Queries outside `[x_min, x_max]` are clamped to the nearest endpoint.  The tree has no information beyond the construction interval, and silently extrapolating a line would give a confident but meaningless answer.  If you need true extrapolation, evaluate the stored lines yourself outside the domain.  Also note that `query` returns `-inf` on an empty tree, matching the mathematical maximum of an empty set of real values.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
